@@ -52,18 +52,54 @@ while True:
             print("Marca:", catalogo_perfumes[perfume]["marca"])
             print("Categoria:", catalogo_perfumes[perfume]["categoria"])
             print("Potencia:", catalogo_perfumes[perfume]["potencia"])
-
+ 
     elif opcion == "2":
 
         nombre = input("Nombre del perfume: ")
         marca = input("Marca: ")
-        categoria = input("Tipo: ")
-        potencia = input("Concentracion: ")
+        categoria = input("Categoria: ")
+        potencia = input("Potencia: ")
 
         catalogo_perfumes[nombre] = {
             "marca": marca,
             "categoria": categoria,
-            "Potencia": potencia
+            "potencia": potencia
         }
 
         print("Perfume agregado")
+
+    elif opcion == "3":
+
+        nombre = input("Nombre del perfume que deseas modificar: ")
+
+        if nombre in catalogo_perfumes:
+
+            print("1. Marca")
+            print("2. Categoria")
+            print("3. Potencia")
+
+            cambio = input("Que deseas modificar?: ")
+
+            if cambio == "1":
+                nueva_marca = input("Nueva marca: ")
+                catalogo_perfumes[nombre]["marca"] = nueva_marca
+
+            elif cambio == "2":
+                nueva_categoria = input("Nueva categoria: ")
+                catalogo_perfumes[nombre]["categoria"] = nueva_categoria
+
+            elif cambio == "3":
+                nueva_potencia = input("Nueva Potencia: ")
+                catalogo_perfumes[nombre]["potencia"] = nueva_potencia
+
+            print("Perfume modificado correctamente")
+
+        else:
+            print("El perfume no existe")
+
+    elif opcion == "4":
+        print("Programa finalizado")
+        break
+    else:
+        print("Opcion Incorrecta")
+
