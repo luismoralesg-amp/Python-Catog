@@ -1,0 +1,22 @@
+{
+    "Aventus": {
+        "marca": "Creed",
+        "categoria": "Niche",
+        "potencia": "Eau de Parfum"
+    },
+    "Oud wood": {
+        "marca": "Tom Ford",
+        "categoria": "Diseñador",
+        "potencia": "Eau de Parfum"
+    },
+    "Aqua di gio": {
+        "marca": "Armani",
+        "categoria": "Diseñador",
+        "potencia": "Parfum"
+    },
+    "a": {
+        "marca": "s",
+        "categoria": "f",
+        "potencia": "d"
+    }
+}

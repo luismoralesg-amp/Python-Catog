@@ -1,25 +1,10 @@
-catalogo_perfumes = {
-    "Aventus" : {
-        "marca": "Creed",
-        "categoria": "Niche",
-        "potencia": "Eau de Parfum"
-    },
+from utils import DB_LOAD, read_db,save_db
 
 
-    "Oud wood" : {
-        "marca": "Tom Ford",
-        "categoria": "Diseñador",
-        "potencia":"Eau de Parfum"
-    },
+catalogo_perfumes = read_db()
 
 
-    "Aqua di gio":{
-        "marca": "Armani",
-        "categoria": "Diseñador",
-        "potencia": "Parfum"
-    }
- }
-def agregar_perfume ():
+def agregar_perfume():
     nombre = input("ingresa el nombre del perfume: ")
     marca = input("Ingresa la marca: ")
     categoria = input("Ingresa la categoria (Nicho o Diseñador):")
@@ -30,9 +15,9 @@ def agregar_perfume ():
     "categoria": categoria,
     "potencia" : potencia
     }
-
-print("\n Perfume agregado")
-print(catalogo_perfumes)
+    save_db(catalogo_perfumes)
+    print("\n Perfume agregado")
+    
 
 
 while True:
@@ -52,21 +37,10 @@ while True:
             print("Marca:", catalogo_perfumes[perfume]["marca"])
             print("Categoria:", catalogo_perfumes[perfume]["categoria"])
             print("Potencia:", catalogo_perfumes[perfume]["potencia"])
- 
-    elif opcion == "2":
+        
 
-        nombre = input("Nombre del perfume: ")
-        marca = input("Marca: ")
-        categoria = input("Categoria: ")
-        potencia = input("Potencia: ")
-
-        catalogo_perfumes[nombre] = {
-            "marca": marca,
-            "categoria": categoria,
-            "potencia": potencia
-        }
-
-        print("Perfume agregado")
+    elif opcion == "2": 
+        agregar_perfume()
 
     elif opcion == "3":
 
@@ -91,7 +65,7 @@ while True:
             elif cambio == "3":
                 nueva_potencia = input("Nueva Potencia: ")
                 catalogo_perfumes[nombre]["potencia"] = nueva_potencia
-
+            save_db(catalogo_perfumes)
             print("Perfume modificado correctamente")
 
         else:
